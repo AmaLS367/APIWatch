@@ -3,13 +3,10 @@ import httpx
 from apiwatch.core.models import CheckResult
 
 
-def check_url(url: str) -> CheckResult:
+async def check_url(url: str) -> CheckResult:
     try:
-        response = httpx.get(
-            url,
-            timeout=5.0,
-            follow_redirects=True,
-        )
+        async with httpx.AsyncClient(timeout=5.0, follow_redirects=True) as client:
+            response = await client.get(url)
     except httpx.RequestError as exc:
         return CheckResult(
             url=url,
