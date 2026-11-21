@@ -7,7 +7,10 @@ authors = [
     { name = "Ama", email = "ama@amadev.tech" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "httpx>=0.28.1",
+    "rich>=15.0.0",
+]
 
 [project.scripts]
 apiwatch = "apiwatch.cli:main"
@@ -15,3 +18,13 @@ apiwatch = "apiwatch.cli:main"
 [build-system]
 requires = ["uv_build>=0.13.7,<0.14.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.mypy]
+strict = true

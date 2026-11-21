@@ -4,11 +4,20 @@ from apiwatch.core.models import CheckResult
 
 
 def check_url(url: str) -> CheckResult:
-    response = httpx.get(
-        url,
-        timeout=5.0,
-        follow_redirects=True,
-    )
+    try:
+        response = httpx.get(
+            url,
+            timeout=5.0,
+            follow_redirects=True,
+        )
+    except httpx.RequestError as exc:
+        return CheckResult(
+                url=url,
+                status_code=None,
+                response_time_ms=None,
+                success=False,
+                error=str(exc)
+            )
 
     return CheckResult(
         url=url,
