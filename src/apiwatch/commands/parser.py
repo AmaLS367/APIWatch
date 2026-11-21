@@ -16,6 +16,8 @@ def build_parser() -> argparse.ArgumentParser:
         "check",
         help="Check an API endpoint",
     )
-    check_parser.add_argument("url")
+    check_parser.add_argument(
+        "urls", nargs="+", help="One or more API endpoint URLs to check"
+    )
 
     return parser

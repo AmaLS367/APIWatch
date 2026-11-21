@@ -1,19 +1,31 @@
 from rich.console import Console
 
-from apiwatch.core import check_url
+from apiwatch.core import check_urls
 
 console = Console()
 
 
-async def run_check(url: str) -> None:
-    console.print(f"Checking {url}...")
-    result = await check_url(url)
-    if result.success:
-        console.print(
-            f"[green]SUCCESS[/green]; status code: {result.status_code}, response time: {result.response_time_ms}"
-        )
-    else:
-        if result.status_code is not None:
-            console.print(f"[red]ERROR[/red]; status code: {result.status_code}")
+async def run_check(urls: list[str]) -> None:
+    console.print("Checking urls...")
+    result = await check_urls(urls)
+    for check in result:
+        if check.success:
+            console.print(
+                f"[green]SUCCESS[/green];\n"
+                f"url: {check.url}\n"
+                f"status code: {check.status_code}\n"
+                f"response time: {check.response_time_ms:.0f} ms\n"
+            )
         else:
-            console.print(f"[red]NETWORK ERROR[/red]; error: {result.error}")
+            if check.status_code is not None:
+                console.print(
+                    f"[red]ERROR[/red];\n"
+                    f"url: {check.url}\n"
+                    f"status code: {check.status_code}\n"
+                )
+            else:
+                console.print(
+                    f"[red]NETWORK ERROR[/red];\n"
+                    f"url: {check.url}\n"
+                    f"error: {check.error}\n"
+                )
