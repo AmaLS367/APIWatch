@@ -1,7 +1,7 @@
 [project]
 name = "apiwatch"
 version = "0.1.0"
-description = "Add your description here"
+description = "An asynchronous CLI tool for checking HTTP API endpoints"
 readme = "README.md"
 authors = [
     { name = "Ama", email = "ama@amadev.tech" }
