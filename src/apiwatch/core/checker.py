@@ -12,12 +12,12 @@ def check_url(url: str) -> CheckResult:
         )
     except httpx.RequestError as exc:
         return CheckResult(
-                url=url,
-                status_code=None,
-                response_time_ms=None,
-                success=False,
-                error=str(exc)
-            )
+            url=url,
+            status_code=None,
+            response_time_ms=None,
+            success=False,
+            error=str(exc),
+        )
 
     return CheckResult(
         url=url,
