@@ -33,5 +33,12 @@ def build_parser() -> argparse.ArgumentParser:
         default=10,
         help="Maximum number of concurrent requests (default: 10)",
     )
+    check_parser.add_argument(
+        "-r",
+        "--retries",
+        type=int,
+        default=0,
+        help="Retries number (default: 0)",
+    )
 
     return parser

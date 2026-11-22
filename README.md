@@ -229,7 +229,7 @@ APIWatch is under active development. Planned improvements include:
 - [x] HTTP and network error handling
 - [x] Rich terminal output
 - [x] Automated unit tests
-- [ ] Retry mechanism with exponential backoff
+- [x] Retry mechanism with exponential backoff
 - [x] Configurable timeout and concurrency through CLI options
 - [ ] YAML-based endpoint configuration
 - [ ] Persistent check history using SQLite
@@ -243,7 +243,6 @@ APIWatch is currently designed for on-demand HTTP GET checks.
 
 - Authentication headers and custom HTTP methods are not yet configurable through the CLI.
 - Continuous monitoring and persistent history are not yet implemented.
-- Retry policies are not yet available.
 
 These capabilities may be added in future releases.
 

@@ -6,10 +6,15 @@ console = Console()
 
 
 async def run_check(
-    urls: list[str], timeout: float = 5.0, concurrency: int = 10
+    urls: list[str],
+    timeout: float = 5.0,
+    concurrency: int = 10,
+    retries: int = 0,
 ) -> None:
     console.print("Checking urls...")
-    result = await check_urls(urls, timeout=timeout, concurrency=concurrency)
+    result = await check_urls(
+        urls, timeout=timeout, concurrency=concurrency, retries=retries
+    )
     for check in result:
         if check.success:
             console.print(
