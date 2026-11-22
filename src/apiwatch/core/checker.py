@@ -28,14 +28,18 @@ async def check_url(url: str, client: httpx.AsyncClient) -> CheckResult:
 async def check_urls(
     urls: list[str],
     concurrency: int = 10,
+    timeout: float = 5.0,
 ) -> list[CheckResult]:
     if concurrency < 1:
         raise ValueError("concurrency must be positive")
 
+    if timeout <= 0:
+        raise ValueError("timeout must be positive")
+
     semaphore = asyncio.Semaphore(concurrency)
 
     async with httpx.AsyncClient(
-        timeout=5.0,
+        timeout=timeout,
         follow_redirects=True,
     ) as client:
 

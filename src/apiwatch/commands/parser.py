@@ -19,5 +19,12 @@ def build_parser() -> argparse.ArgumentParser:
     check_parser.add_argument(
         "urls", nargs="+", help="One or more API endpoint URLs to check"
     )
+    check_parser.add_argument(
+        "-t",
+        "--timeout",
+        type=float,
+        default=5.0,
+        help="Request timeout in seconds (default: 5.0)",
+    )
 
     return parser

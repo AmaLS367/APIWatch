@@ -8,4 +8,4 @@ async def run() -> None:
 
     match args.command:
         case "check":
-            await run_check(args.urls)
+            await run_check(args.urls, timeout=args.timeout)

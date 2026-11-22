@@ -104,7 +104,18 @@ async def test_check_urls_empty() -> None:
 
 async def test_check_urls_invalid_concurrency() -> None:
     with pytest.raises(ValueError):
+        await check_urls([], concurrency=-12)
+    
+    with pytest.raises(ValueError):
         await check_urls([], concurrency=0)
+
+
+async def test_check_urls_invalid_timeout() -> None:
+    with pytest.raises(ValueError):
+        await check_urls([], timeout=-12)
+
+    with pytest.raises(ValueError):
+        await check_urls([], timeout=0)
 
 
 async def test_check_urls_concurrency_limit(monkeypatch: MonkeyPatch) -> None:
