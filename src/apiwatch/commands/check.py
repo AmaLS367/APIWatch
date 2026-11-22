@@ -5,9 +5,11 @@ from apiwatch.core import check_urls
 console = Console()
 
 
-async def run_check(urls: list[str], timeout: float = 5.0) -> None:
+async def run_check(
+    urls: list[str], timeout: float = 5.0, concurrency: int = 10
+) -> None:
     console.print("Checking urls...")
-    result = await check_urls(urls, timeout=timeout)
+    result = await check_urls(urls, timeout=timeout, concurrency=concurrency)
     for check in result:
         if check.success:
             console.print(

@@ -26,5 +26,12 @@ def build_parser() -> argparse.ArgumentParser:
         default=5.0,
         help="Request timeout in seconds (default: 5.0)",
     )
+    check_parser.add_argument(
+        "-c",
+        "--concurrency",
+        type=int,
+        default=10,
+        help="Maximum number of concurrent requests (default: 10)",
+    )
 
     return parser

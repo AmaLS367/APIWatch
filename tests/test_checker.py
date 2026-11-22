@@ -105,7 +105,7 @@ async def test_check_urls_empty() -> None:
 async def test_check_urls_invalid_concurrency() -> None:
     with pytest.raises(ValueError):
         await check_urls([], concurrency=-12)
-    
+
     with pytest.raises(ValueError):
         await check_urls([], concurrency=0)
 
