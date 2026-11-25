@@ -10,7 +10,7 @@ async def run_check(
     timeout: float = 5.0,
     concurrency: int = 10,
     retries: int = 0,
-) -> None:
+) -> int:
     console.print("Checking urls...")
     result = await check_urls(
         urls, timeout=timeout, concurrency=concurrency, retries=retries
@@ -36,3 +36,6 @@ async def run_check(
                     f"url: {check.url}\n"
                     f"error: {check.error}\n"
                 )
+    all_successful = all(check.success for check in result)
+
+    return 0 if all_successful else 1

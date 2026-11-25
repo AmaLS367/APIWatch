@@ -1,11 +1,12 @@
 import asyncio
+import sys
 
 from .app import run
 
 
-def main() -> None:
-    asyncio.run(run())
+def main() -> int:
+    return asyncio.run(run())
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
