@@ -1,5 +1,5 @@
 [project]
-name = "apiwatch"
+name = "apiwatch-cli"
 version = "0.1.0"
 description = "An asynchronous CLI tool for checking HTTP API endpoints"
 readme = "README.md"
@@ -46,6 +46,7 @@ requires = ["uv_build>=0.13.7,<0.14.0"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
+module-name = "apiwatch"
 source-exclude = ["docs/**"]
 
 [dependency-groups]

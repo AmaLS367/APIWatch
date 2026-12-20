@@ -16,13 +16,13 @@ Requires Python 3.12+.
 With `uv`:
 
 ```bash
-uv tool install apiwatch
+uv tool install apiwatch-cli
 ```
 
 Or with `pip`:
 
 ```bash
-pip install apiwatch
+pip install apiwatch-cli
 ```
 
 To run from source:
