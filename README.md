@@ -11,10 +11,21 @@ A small asynchronous tool for checking HTTP API endpoints.
 
 ## Installation
 
-You'll need:
+Requires Python 3.12+.
 
-- Python 3.12+
-- [uv](https://docs.astral.sh/uv/)
+With `uv`:
+
+```bash
+uv tool install apiwatch
+```
+
+Or with `pip`:
+
+```bash
+pip install apiwatch
+```
+
+To run from source:
 
 1. Clone the repository:
 
@@ -45,7 +56,7 @@ uv run apiwatch check https://example.com https://github.com
 
 ## Screenshot
 
-![APIWatch running in the terminal](docs/assets/screenshot.png)
+![APIWatch running in the terminal](https://raw.githubusercontent.com/AmaLS367/APIWatch/master/docs/assets/screenshot.png)
 
 ## AI Disclosure
 
